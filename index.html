@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAWLAB — Train Different.</title>
+<meta name="description" content="Discover JAWLAB, a jaw exercise accessory. Explore the product and learn more.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #090909;
+  --panel: #121212;
+  --white: #f5f5f2;
+  --muted: #929292;
+  --lime: #c5ff46;
+  --border: #292929;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button, a { font: inherit; }
+a { color: inherit; text-decoration: none; }
+
+nav {
+  height: 78px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: rgba(9,9,9,.94);
+  backdrop-filter: blur(15px);
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+.logo span { color: var(--lime); }
+
+.navlinks {
+  display: flex;
+  gap: 32px;
+  font-size: 13px;
+  color: #bbb;
+}
+
+.navlinks a:hover { color: var(--lime); }
+
+.cart-button {
+  background: var(--lime);
+  color: #090909;
+  border: none;
+  padding: 12px 19px;
+  border-radius: 4px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 650px;
+  padding: 75px 9%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  overflow: hidden;
+}
+
+.eyebrow {
+  color: var(--lime);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(55px, 7vw, 100px);
+  line-height: .92;
+  letter-spacing: -7px;
+  margin-bottom: 28px;
+}
+
+h1 span { color: var(--lime); }
+
+.hero-text {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 430px;
+  font-size: 15px;
+  margin-bottom: 35px;
+}
+
+.buttons {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.primary {
+  background: var(--lime);
+  color: #090909;
+  border: 1px solid var(--lime);
+  padding: 16px 27px;
+  font-weight: 800;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: .2s;
+}
+
+.primary:hover {
+  background: white;
+  border-color: white;
+  transform: translateY(-2px);
+}
+
+.secondary {
+  background: transparent;
+  color: white;
+  border: 1px solid #444;
+  padding: 16px 27px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.hero-image {
+  min-height: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(ellipse, #262626 0%, #111 48%, #090909 75%);
+  border: 1px solid #242424;
+  border-radius: 10px;
+  position: relative;
+}
+
+.hero-image img {
+  width: 90%;
+  max-height: 470px;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 30px #000);
+}
+
+.image-tag {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  color: var(--lime);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.ticker {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--lime);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: 4px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.section {
+  padding: 100px 9%;
+}
+
+.section-label {
+  color: var(--lime);
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+  font-weight: 800;
+}
+
+.section h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(35px, 5vw, 60px);
+  letter-spacing: -3px;
+  margin-bottom: 18px;
+}
+
+.section-intro {
+  color: var(--muted);
+  max-width: 550px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-top: 48px;
+}
+
+.feature {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 30px;
+  min-height: 190px;
+  border-radius: 5px;
+  transition: .2s;
+}
+
+.feature:hover {
+  border-color: var(--lime);
+  transform: translateY(-4px);
+}
+
+.feature-number {
+  color: var(--lime);
+  font-size: 12px;
+  margin-bottom: 27px;
+}
+
+.feature h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.feature p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.product-section {
+  background: #101010;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.product-photo {
+  background: #f5f5f5;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.product-photo img {
+  width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+}
+
+.product-info h2 {
+  font-size: clamp(40px, 5vw, 60px);
+  line-height: 1;
+  margin: 15px 0;
+}
+
+.price {
+  font-size: 29px;
+  color: var(--lime);
+  font-weight: 800;
+  margin: 25px 0;
+}
+
+.product-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+.option-label {
+  font-size: 12px;
+  color: #bbb;
+  margin-bottom: 12px;
+}
+
+.options {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.option {
+  border: 1px solid #454545;
+  background: transparent;
+  color: white;
+  padding: 12px 20px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.option.active {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.buy-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  border: 1px solid #444;
+}
+
+.quantity button {
+  background: transparent;
+  color: white;
+  border: none;
+  padding: 13px 16px;
+  cursor: pointer;
+}
+
+.quantity span { min-width: 25px; text-align: center; }
+
+.buy-row .primary { flex: 1; }
+
+.notice {
+  font-size: 11px;
+  color: #777;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+
+.faq-list {
+  margin-top: 40px;
+  max-width: 800px;
+}
+
+details {
+  border-bottom: 1px solid var(--border);
+  padding: 22px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+summary::after {
+  content: '+';
+  color: var(--lime);
+  font-size: 20px;
+}
+
+details[open] summary::after { content: '−'; }
+
+details p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 13px;
+  padding-top: 15px;
+}
+
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: min(400px, 100%);
+  height: 100vh;
+  background: #151515;
+  border-left: 1px solid #333;
+  z-index: 30;
+  padding: 30px;
+  transition: .3s;
+}
+
+.cart-panel.open { right: 0; }
+
+.cart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.close {
+  background: none;
+  color: white;
+  border: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.cart-content { color: #aaa; line-height: 1.8; }
+
+.cart-total {
+  color: var(--lime);
+  font-size: 22px;
+  font-weight: 800;
+  margin-top: 25px;
+}
+
+.cart-checkout {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #000a;
+  z-index: 20;
+  display: none;
+}
+
+.overlay.show { display: block; }
+
+footer {
+  padding: 55px 9%;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+footer p {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 10px;
+}
+
+footer a { color: var(--lime); font-size: 12px; }
+
+@media(max-width: 750px) {
+  nav { padding: 0 5%; height: 68px; }
+  .navlinks { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 65px 6%; }
+  h1 { letter-spacing: -4px; }
+  .hero-image { min-height: 320px; }
+  .section { padding: 75px 6%; }
+  .features { grid-template-columns: 1fr; }
+  .product-section { grid-template-columns: 1fr; gap: 35px; }
+  .product-photo { min-height: 300px; }
+  footer { padding: 45px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="#">JAW<span>LAB.</span></a>
+
+  <div class="navlinks">
+    <a href="#about">ABOUT</a>
+    <a href="#product">PRODUCT</a>
+    <a href="#faq">FAQ</a>
+  </div>
+
+  <button class="cart-button" onclick="toggleCart()">
+    BAG (<span id="cart-count">0</span>)
+  </button>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">JAWLAB / PRODUCT 001</div>
+    <h1>TRAIN<br>YOUR<br><span>ROUTINE.</span></h1>
+
+    <p class="hero-text">
+      Meet the JAWLAB exercise accessory. A compact piece of equipment
+      designed for people interested in adding jaw exercises to their
+      fitness routine.
+    </p>
+
+    <div class="buttons">
+      <a href="#product" class="primary">EXPLORE PRODUCT ↗</a>
+      <a href="#about" class="secondary">DISCOVER JAWLAB</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="product.png" alt="JAWLAB jaw exercise accessory">
+    <div class="image-tag">PRODUCT 001 / JAWLAB</div>
+  </div>
+</header>
+
+<div class="ticker">
+  JAWLAB — TRAIN DIFFERENT — PRODUCT 001 — JAWLAB — TRAIN DIFFERENT
+</div>
+
+<section class="section" id="about">
+  <div class="section-label">01 / THE CONCEPT</div>
+  <h2>SMALL DEVICE.<br>BIG ROUTINE.</h2>
+
+  <p class="section-intro">
+    JAWLAB is built around a simple idea: make exercise equipment
+    straightforward, compact and easy to understand. Here's what
+    to know before considering the product.
+  </p>
+
+  <div class="features">
+    <div class="feature">
+      <div class="feature-number">01 / DESIGN</div>
+      <h3>Compact format</h3>
+      <p>A small accessory designed to be easy to store and carry.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-number">02 / RESISTANCE</div>
+      <h3>Resistance options</h3>
+      <p>Different listed resistance levels are available. Choose carefully and never force your jaw.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-number">03 / TRANSPARENCY</div>
+      <h3>No fake promises</h3>
+      <p>We believe in honest product information, not unrealistic transformation claims.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section product-section" id="product">
+  <div class="product-photo">
+    <img src="product.png" alt="Jaw exercise accessory product">
+  </div>
+
+  <div class="product-info">
+    <div class="section-label">02 / SHOP THE PRODUCT</div>
+    <h2>JAWLAB<br>TRAINER.</h2>
+    <div class="price">€19.99</div>
+
+    <p class="product-description">
+      A compact jaw exercise accessory with different listed
+      resistance options. Read the product information and safety
+      guidance before deciding whether it is suitable for you.
+    </p>
+
+    <div class="option-label">SELECT RESISTANCE OPTION</div>
+
+    <div class="options">
+      <button class="option active" onclick="selectOption(this, '50 lbs')">50 lbs</button>
+      <button class="option" onclick="selectOption(this, '60 lbs')">60 lbs</button>
+    </div>
+
+    <div class="buy-row">
+      <div class="quantity">
+        <button onclick="changeQty(-1)">−</button>
+        <span id="quantity">1</span>
+        <button onclick="changeQty(1)">+</button>
+      </div>
+
+      <button class="primary" onclick="addToCart()">
+        ADD TO BAG ↗
+      </button>
+    </div>
+
+    <p class="notice">
+      DEMO STORE: This page does not process payments or place orders.
+      Product specifications, resistance ratings, pricing and availability
+      must be verified before selling.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="section-label">03 / GOOD TO KNOW</div>
+  <h2>QUESTIONS?</h2>
+
+  <div class="faq-list">
+    <details>
+      <summary>Will this change my jawline?</summary>
+      <p>
+        There is no reliable scientific evidence that jaw exercise
+        devices reshape facial bones or create a sharper jawline.
+        Results should not be promised or guaranteed.
+      </p>
+    </details>
+
+    <details>
+      <summary>Is it suitable for everyone?</summary>
+      <p>
+        No. Jaw exercise devices may not be suitable for everyone.
+        If you have jaw pain, clicking, dental problems or a history
+        of jaw joint issues, ask a qualified healthcare or dental
+        professional before using one.
+      </p>
+    </details>
+
+    <details>
+      <summary>Can I use more resistance for better results?</summary>
+      <p>
+        More resistance does not mean better results. Do not force
+        your jaw or continue if you experience discomfort.
+      </p>
+    </details>
+
+    <details>
+      <summary>Can I order from this website?</summary>
+      <p>
+        This is currently a demonstration storefront. A real checkout,
+        verified supplier, shipping information and return policy
+        must be configured before accepting orders.
+      </p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <a class="logo" href="#">JAW<span>LAB.</span></a>
+    <p>TRAIN DIFFERENT. THINK DIFFERENT.</p>
+  </div>
+
+  <div>
+    <a href="#product">SHOP</a>
+    <p><a href="#about">ABOUT</a></p>
+    <p><a href="#faq">FAQ & SAFETY</a></p>
+  </div>
+
+  <div>
+    <p>© 2026 JAWLAB. ALL RIGHTS RESERVED.</p>
+    <p>Independent demo storefront.</p>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+<div class="cart-panel" id="cart">
+  <div class="cart-head">
+    <h2>YOUR BAG.</h2>
+    <button class="close" onclick="toggleCart()">×</button>
+  </div>
+
+  <div class="cart-content" id="cart-content">
+    Your bag is empty.
+  </div>
+
+  <div class="cart-total" id="cart-total">TOTAL: €0.00</div>
+
+  <button class="primary cart-checkout" onclick="checkout()">
+    CHECKOUT ↗
+  </button>
+
+  <p class="notice">
+    Demonstration only. No payment will be taken.
+  </p>
+</div>
+
+<script>
+let quantity = 1;
+let cartCount = 0;
+let cartItems = 0;
+let selectedResistance = '50 lbs';
+const price = 19.99;
+
+function changeQty(amount) {
+  quantity = Math.max(1, Math.min(10, quantity + amount));
+  document.getElementById('quantity').textContent = quantity;
+}
+
+function selectOption(button, resistance) {
+  document.querySelectorAll('.option').forEach(option => {
+    option.classList.remove('active');
+  });
+
+  button.classList.add('active');
+  selectedResistance = resistance;
+}
+
+function addToCart() {
+  cartItems += quantity;
+  cartCount += quantity;
+
+  document.getElementById('cart-count').textContent = cartCount;
+
+  document.getElementById('cart-content').innerHTML =
+    '<strong>JAWLAB TRAINER</strong><br>' +
+    'Resistance: ' + selectedResistance + '<br>' +
+    'Quantity: ' + cartItems + '<br>' +
+    'Price per item: €' + price.toFixed(2);
+
+  document.getElementById('cart-total').textContent =
+    'TOTAL: €' + (cartItems * price).toFixed(2);
+
+  toggleCart(true);
+}
+
+function toggleCart(forceOpen = false) {
+  const cart = document.getElementById('cart');
+  const overlay = document.getElementById('overlay');
+
+  if (forceOpen) {
+    cart.classList.add('open');
+    overlay.classList.add('show');
+    return;
+  }
+
+  cart.classList.toggle('open');
+  overlay.classList.toggle('show');
+}
+
+function checkout() {
+  alert('This is a demo store. Online payments have not been configured yet.');
+}
+</script>
+
+</body>
+</html>
